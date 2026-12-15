@@ -1,11 +1,7 @@
 @import "tailwindcss";
 @import "./daisyui.css";
 
-@source "./**/**/*.html";
-@source "./**/*.html";
-@source "./*.html";
-@source "./**/*.js";
-@source "./*.js";
+@source "./**/*.{html,js}";
 
 @theme {
   --color-outline: var(--color-outline);
@@ -184,11 +180,11 @@
   --color-on-tertiary-fixed: #1f0a05;
   --color-on-tertiary-fixed-variant: #7c2d12;
 
-  /* Error */
-  --color-error: #ffb4ab;
-  --color-error-container: #93000a;
-  --color-on-error: #690005;
-  --color-on-error-container: #ffdad6;
+  /* Error: Balanced Crimson */
+  --color-error: #f87171;
+  --color-error-container: #7f1d1d;
+  --color-on-error: #450a0a;
+  --color-on-error-container: #fee2e2;
 
   /* DaisyUI Component Geometry Tokens */
   --radius-selector: 0.5rem;
@@ -211,13 +207,13 @@
   --color-accent-content: #1a1102;
   --color-neutral: #202024;
   --color-neutral-content: #e4e4e7;
-  --color-info: #7dd3fc;
-  --color-info-content: #082f49;
+  --color-info: #8ea4be;
+  --color-info-content: #0f172a;
   --color-success: #52b788;
   --color-success-content: #052e16;
   --color-warning: #f59e0b;
   --color-warning-content: #451a03;
-  --color-error-content: #690005;
+  --color-error-content: #450a0a;
 }
 
 /* ====================================================
@@ -309,7 +305,7 @@
   --color-accent-content: #ffffff;
   --color-neutral: #f5f5f4;
   --color-neutral-content: #18181b;
-  --color-info: #0369a1;
+  --color-info: #3b556e;
   --color-info-content: #ffffff;
   --color-success: #2f855a;
   --color-success-content: #ffffff;
@@ -393,7 +389,7 @@
   font-weight: var(--text-headline-lg-mobile--font-weight);
   line-height: var(--text-headline-lg-mobile--line-height);
   letter-spacing: var(--text-headline-lg-mobile--letter-spacing);
-  margin-top: 1.5rem;
+  margin-top: 2.5rem;
   margin-bottom: 1rem;
   border-bottom: 1px solid var(--color-outline-variant);
   padding-bottom: 0.5rem;
@@ -414,7 +410,7 @@
   font-weight: var(--text-headline-md--font-weight);
   line-height: var(--text-headline-md--line-height);
   letter-spacing: var(--text-headline-md--letter-spacing);
-  margin-top: 2rem;
+  margin-top: 1.75rem;
   margin-bottom: 0.5rem;
 }
 
@@ -524,4 +520,40 @@
   font-style: italic;
   background-color: var(--color-surface-container-low);
   border-radius: 0 0.5rem 0.5rem 0;
+}
+
+/* --- Tables & Media --- */
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  font-size: var(--text-body-md);
+}
+
+.prose th,
+.prose td {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-outline-variant);
+  text-align: left;
+}
+
+.prose th {
+  background-color: var(--color-surface-container);
+  color: var(--color-on-surface);
+  font-weight: 600;
+}
+
+.prose img {
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-outline-variant);
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--color-outline-variant);
+  margin-top: 2rem;
+  margin-bottom: 2rem;
 }
