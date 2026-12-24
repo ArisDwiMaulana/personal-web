@@ -99,10 +99,14 @@ function showToast(message, type = "success") {
         : "bg-surface-container-high text-on-surface border-outline-variant";
 
   alert.className = `alert ${alertColor} shadow-xl py-2.5 px-4 rounded-lg text-xs font-mono flex items-center gap-2.5 border transition-all duration-300 transform translate-y-[-10px] opacity-0 pointer-events-auto`;
-  alert.innerHTML = `
-    <span class="material-symbols-outlined text-sm shrink-0">${type === "success" ? "check_circle" : type === "error" ? "error" : "info"}</span>
-    <span class="font-medium">${message}</span>
-  `;
+  const icon = document.createElement("span");
+  icon.className = "material-symbols-outlined text-sm shrink-0";
+  icon.textContent =
+    type === "success" ? "check_circle" : type === "error" ? "error" : "info";
+  const text = document.createElement("span");
+  text.className = "font-medium";
+  text.textContent = message;
+  alert.append(icon, text);
 
   toastContainer.appendChild(alert);
 
@@ -141,10 +145,14 @@ function initContactForm() {
     }
 
     const senderName = nameInput.value.trim();
-    showToast(
-      `Terima kasih, ${senderName}! Pesan Anda telah terkirim.`,
-      "success",
+    const senderEmail = emailInput.value.trim();
+    const senderMessage = messageInput.value.trim();
+    const subject = encodeURIComponent(`Pesan dari ${senderName}`);
+    const body = encodeURIComponent(
+      `Nama: ${senderName}\nEmail: ${senderEmail}\n\n${senderMessage}`,
     );
+    window.location.href = `mailto:aris@seclog.dev?subject=${subject}&body=${body}`;
+    showToast("Membuka aplikasi email Anda...", "info");
     form.reset();
   });
 }
@@ -170,8 +178,18 @@ function initSmoothScroll() {
   });
 }
 
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 // card for article
 function articleCard(tanggal, judul, deskripsi, slug) {
+  const safeSlug = encodeURIComponent(slug);
   return `
           <article
             class="bg-surface-container-low border border-outline-variant hover:border-primary transition-all duration-200 rounded p-5 sm:p-6 flex flex-col justify-between space-y-4 group"
@@ -179,19 +197,19 @@ function articleCard(tanggal, judul, deskripsi, slug) {
             <div class="space-y-3">
               <span
                 class="text-xs sm:text-body-sm text-on-surface-variant font-mono"
-                >${tanggal}</span
+                >${escapeHtml(tanggal)}</span
               >
               <h3
                 class="text-base sm:text-headline-sm text-on-surface group-hover:text-primary transition-colors font-medium"
               >
-                <a href="/articles/${slug}/"
-                  >${judul}</a
+                <a href="/articles/${safeSlug}/"
+                  >${escapeHtml(judul)}</a
                 >
               </h3>
               <p
                 class="text-xs sm:text-body-md text-on-surface-variant leading-relaxed"
               >
-                ${deskripsi}
+                ${escapeHtml(deskripsi)}
               </p>
             </div>
             <div
@@ -199,7 +217,7 @@ function articleCard(tanggal, judul, deskripsi, slug) {
             >
               <a
                 class="text-primary font-medium group-hover:underline inline-flex items-center gap-1"
-                href="articles/${slug}/"
+                href="/articles/${safeSlug}/"
               >
                 <span>Baca selengkapnya</span>
                 <span
@@ -214,22 +232,21 @@ function articleCard(tanggal, judul, deskripsi, slug) {
 }
 
 // fetch newest articles
-fetch("/api/collections/articles/records")
+fetch(
+  `/api/collections/articles/records?perPage=3&sort=-date&filter=${encodeURIComponent('status = "published"')}`,
+)
   .then((response) => response.json())
   .then((data) => {
-    const articles = data.items;
+    const articles = Array.isArray(data.items) ? data.items : [];
     const card_body = document.getElementById("cardBody");
-    const newestArticles = articles.sort((a, b) =>
-      b.date.localeCompare(a.date),
-    );
     let articleCards = "";
 
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < Math.min(3, articles.length); i++) {
       articleCards += articleCard(
-        newestArticles[i].date.slice(0, 10),
-        newestArticles[i].title,
-        newestArticles[i].summary,
-        newestArticles[i].slug,
+        articles[i].date.slice(0, 10),
+        articles[i].title,
+        articles[i].summary,
+        articles[i].slug,
       );
     }
     card_body.innerHTML = articleCards;

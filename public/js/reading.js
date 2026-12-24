@@ -121,10 +121,14 @@ function showToast(message, type = "success") {
         : "bg-surface-container-high text-on-surface border-outline-variant";
 
   alert.className = `alert ${alertColor} shadow-xl py-2.5 px-4 rounded-lg text-xs font-mono flex items-center gap-2.5 border transition-all duration-300 transform translate-y-[-10px] opacity-0 pointer-events-auto`;
-  alert.innerHTML = `
-    <span class="material-symbols-outlined text-sm shrink-0">${type === "success" ? "check_circle" : type === "error" ? "error" : "info"}</span>
-    <span class="font-medium">${message}</span>
-  `;
+  const icon = document.createElement("span");
+  icon.className = "material-symbols-outlined text-sm shrink-0";
+  icon.textContent =
+    type === "success" ? "check_circle" : type === "error" ? "error" : "info";
+  const text = document.createElement("span");
+  text.className = "font-medium";
+  text.textContent = message;
+  alert.append(icon, text);
 
   toastContainer.appendChild(alert);
 

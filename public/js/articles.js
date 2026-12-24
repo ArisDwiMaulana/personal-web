@@ -97,10 +97,14 @@ function showToast(message, type = "success") {
         : "bg-surface-container-high text-on-surface border-outline-variant";
 
   alert.className = `alert ${alertColor} shadow-xl py-2.5 px-4 rounded-lg text-xs font-mono flex items-center gap-2.5 border transition-all duration-300 transform translate-y-[-10px] opacity-0 pointer-events-auto`;
-  alert.innerHTML = `
-    <span class="material-symbols-outlined text-sm shrink-0">${type === "success" ? "check_circle" : type === "error" ? "error" : "info"}</span>
-    <span class="font-medium">${message}</span>
-  `;
+  const icon = document.createElement("span");
+  icon.className = "material-symbols-outlined text-sm shrink-0";
+  icon.textContent =
+    type === "success" ? "check_circle" : type === "error" ? "error" : "info";
+  const text = document.createElement("span");
+  text.className = "font-medium";
+  text.textContent = message;
+  alert.append(icon, text);
 
   toastContainer.appendChild(alert);
 
@@ -114,19 +118,36 @@ function showToast(message, type = "success") {
   }, 2500);
 }
 
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function escapeFilterValue(value) {
+  return String(value ?? "")
+    .replace(/\\/g, "\\\\")
+    .replace(/"/g, '\\"');
+}
+
 /**
  * Fetch Data Terpusat dari PocketBase
  */
 function fetchArticles() {
-  let filters = [];
+  let filters = ['status = "published"'];
 
   if (state.category && state.category !== "semua") {
-    filters.push(`tags ~ "${state.category}"`);
+    const safeCategory = escapeFilterValue(state.category);
+    filters.push(`tags ~ "${safeCategory}"`);
   }
 
   if (state.q) {
+    const safeQuery = escapeFilterValue(state.q);
     filters.push(
-      `(title ~ "${state.q}" || summary ~ "${state.q}" || tags ~ "${state.q}")`,
+      `(title ~ "${safeQuery}" || summary ~ "${safeQuery}" || tags ~ "${safeQuery}")`,
     );
   }
 
@@ -145,6 +166,7 @@ function fetchArticles() {
 }
 
 function articleCard(tanggal, waktuBaca, judul, deskripsi, slug, tag) {
+  const safeSlug = encodeURIComponent(slug);
   return `
         <article
           class="group bg-surface-container-low border border-outline-variant hover:border-primary transition-all duration-150 rounded-xl p-5 sm:p-6 flex flex-col justify-between"
@@ -154,35 +176,35 @@ function articleCard(tanggal, waktuBaca, judul, deskripsi, slug, tag) {
             <div
               class="flex items-center gap-2 text-xs text-on-surface-variant font-mono"
             >
-              <span>${tanggal}</span>
+              <span>${escapeHtml(tanggal)}</span>
               <span>•</span>
-              <span>${waktuBaca}</span>
+              <span>${escapeHtml(waktuBaca)}</span>
             </div>
             <h2
               class="text-base sm:text-headline-sm font-headline-sm text-on-surface group-hover:text-primary transition-colors leading-snug font-medium"
             >
               <a
                 class="focus:outline-none"
-                href="/articles/${slug}/"
-                >${judul}</a
+                href="/articles/${safeSlug}/"
+                >${escapeHtml(judul)}</a
               >
             </h2>
             <p
               class="text-xs sm:text-body-sm font-body-sm text-on-surface-variant leading-relaxed line-clamp-3"
             >
-              ${deskripsi}
+              ${escapeHtml(deskripsi)}
             </p>
           </div>
           <div
             class="mt-6 pt-4 border-t border-outline-variant flex flex-col text-xs text-on-surface-variant"
           >
             <div class="flex gap-2 font-mono">
-              <span>${tag}</span>
+              <span>${escapeHtml(tag)}</span>
             </div>
             <br>
             <a
               class="text-primary font-medium group-hover:underline inline-flex items-center gap-1"
-              href="/articles/${slug}/"
+              href="/articles/${safeSlug}/"
              >
               <span>Baca selengkapnya</span>
               <span
@@ -236,7 +258,8 @@ function renderDropDownItems() {
       // 3. Masukkan ke dalam dropdown
       let optionsHtml = `<option selected value="semua">Semua</option>`;
       uniqueTags.forEach((tag) => {
-        optionsHtml += `<option value="${tag}">${tag}</option>`;
+        const safeTag = escapeHtml(tag);
+        optionsHtml += `<option value="${safeTag}">${safeTag}</option>`;
       });
 
       selectTag.innerHTML = optionsHtml;
