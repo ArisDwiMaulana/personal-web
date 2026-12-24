@@ -1,7 +1,8 @@
 @import "tailwindcss";
-@import "./daisyui.css";
+@import "./public/daisyui.css";
 
-@source "./**/*.{html,js}";
+@source "./public/**/*.{html,js}";
+@source "./hooks/**/*.js";
 
 @theme {
   --color-outline: var(--color-outline);

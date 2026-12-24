@@ -61,6 +61,7 @@ routerAdd("GET", "/articles/{slug}/", (e) => {
       href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:wght@100..900&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
       rel="stylesheet"
     />  
+    <script src="/js/shared.js"></script>
     <script src="/js/reading.js" defer></script>
     <!-- CSS Tailwind yang sudah diproses -->
     <link rel="stylesheet" href="/output.css" />

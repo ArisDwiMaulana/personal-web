@@ -23,12 +23,12 @@ function getRelatedArticlesByTags(currentRecord) {
       queryParams[`t${index}`] = tag;
     });
 
-    // 4. Eksekusi Query ke PocketBase (Limit diisi 0 untuk mengambil semua data)
+    // 4. Eksekusi Query ke PocketBase (dibatasi 5 artikel terkait)
     const relatedRecords = $app.findRecordsByFilter(
       "articles",
       filterQuery,
       "-date", // Urutkan dari yang terbaru
-      0, // Limit 0 = Mengambil seluruh data yang cocok tanpa batasan
+      5, // Batasi maksimal 5 artikel terkait
       0, // Offset
       queryParams,
     );
