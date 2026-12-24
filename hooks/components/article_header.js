@@ -57,7 +57,7 @@ function article_header(tags, title, author, date, reading_time) {
               <div
                 class="text-xs sm:text-body-sm text-outline flex items-center gap-1.5 font-mono"
               >
-                <span>${escapeHtml(date)}</span>
+                <span>${escapeHtml(date ? String(date).slice(0, 10) : "")}</span>
                 <span>·</span>
                 <span>${escapeHtml(reading_time)}</span>
               </div>

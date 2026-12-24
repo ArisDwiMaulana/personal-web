@@ -6,11 +6,11 @@ function breadcrumb(title) {
       <nav
         class="mb-6 sm:mb-8 flex flex-wrap items-center gap-2 text-xs sm:text-body-sm text-outline"
       >
-        <a class="hover:text-primary transition-colors" href="../../"
+        <a class="hover:text-primary transition-colors" href="/"
           >Home</a
         >
         <span class="text-outline-variant">/</span>
-        <a class="hover:text-primary transition-colors" href="../">Articles</a>
+        <a class="hover:text-primary transition-colors" href="/articles/">Articles</a>
         <span class="text-outline-variant">/</span>
         <span class="text-on-surface-variant font-medium"
           >${escapeHtml(title)}</span

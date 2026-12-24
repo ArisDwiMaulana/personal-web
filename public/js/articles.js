@@ -5,7 +5,7 @@
 // State terpusat untuk menangani pencarian, filter, dan pagination
 const state = {
   page: 1,
-  perPage: 12, // Mengatur 6 artikel per halaman sesuai UI
+  perPage: 12, // Jumlah artikel per halaman
   category: "semua",
   q: "",
 };
@@ -61,7 +61,6 @@ function articleCard(tanggal, waktuBaca, judul, deskripsi, slug, tag) {
   return `
         <article
           class="group bg-surface-container-low border border-outline-variant hover:border-primary transition-all duration-150 rounded-xl p-5 sm:p-6 flex flex-col justify-between"
-          data-category="linux ansible cis"
         >
           <div class="space-y-3">
             <div
@@ -165,9 +164,7 @@ function renderDropDownItems() {
  */
 function renderPagination(data) {
   const paginationContainer = document.getElementById("pagination-container");
-  const paginationInfo = document.querySelector(
-    ".border-t span.text-on-surface-variant",
-  );
+  const paginationInfo = document.getElementById("pagination-info");
   if (!paginationContainer) return;
 
   const { page, totalPages, totalItems, perPage } = data;

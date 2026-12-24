@@ -20,12 +20,12 @@ function header() {
           <nav class="flex items-center gap-3 sm:gap-6 text-sm font-mono">
             <a
               class="text-on-surface-variant hover:text-on-surface pb-1 transition-colors duration-150"
-              href="../../"
+              href="/"
               >Home</a
             >
             <a
               class="text-on-surface-variant hover:text-on-surface pb-1 transition-colors duration-150"
-              href="../"
+              href="/articles/"
               >Articles</a
             >
             <a

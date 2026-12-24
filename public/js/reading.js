@@ -6,7 +6,6 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   initThemeController();
-  initClipboardCopy();
   initShareButton();
   initBookmarkButton();
   initTableOfContentsScrollSpy();
@@ -30,51 +29,6 @@ function addMarginScroll() {
       h2.style.scrollMarginTop = `${totalMargin}px`;
     });
   }
-}
-
-/**
- * Code Copy Button Handler
- */
-function initClipboardCopy() {
-  document.querySelectorAll("button").forEach((btn) => {
-    const text = btn.innerText.trim();
-    if (text.includes("Salin") || text.includes("Copy")) {
-      btn.addEventListener("click", (e) => {
-        e.preventDefault();
-        const container = btn.closest(
-          ".rounded, .overflow-hidden, article, section",
-        );
-        let codeText = "";
-
-        if (container) {
-          const codeEl = container.querySelector("code, pre");
-          if (codeEl) {
-            codeText = codeEl.innerText.replace(/^\$\s*/gm, ""); // Strip leading bash prompts
-          }
-        }
-
-        if (!codeText) {
-          codeText = btn.getAttribute("data-copy-target") || "";
-        }
-
-        if (codeText) {
-          navigator.clipboard
-            .writeText(codeText.trim())
-            .then(() => {
-              const originalHTML = btn.innerHTML;
-              btn.innerHTML = `<span class="material-symbols-outlined text-[14px]">check</span><span>Tersalin!</span>`;
-              showToast("Kode berhasil disalin ke papan klip", "success");
-              setTimeout(() => {
-                btn.innerHTML = originalHTML;
-              }, 2000);
-            })
-            .catch(() => {
-              showToast("Gagal menyalin kode ke papan klip", "error");
-            });
-        }
-      });
-    }
-  });
 }
 
 /**
@@ -154,13 +108,10 @@ function initTableOfContentsScrollSpy() {
   const tocLinks = document.querySelectorAll('aside nav a[href^="#"]');
   if (!tocLinks.length) return;
 
-  const sections = [];
   tocLinks.forEach((link) => {
     const id = link.getAttribute("href").replace("#", "");
     const targetSection = document.getElementById(id);
-    if (targetSection) {
-      sections.push({ id, link, el: targetSection });
-    }
+    if (!targetSection) return;
 
     // Smooth scroll on click
     link.addEventListener("click", (e) => {
