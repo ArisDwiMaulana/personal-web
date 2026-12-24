@@ -12,12 +12,17 @@ routerAdd("GET", "/articles/{slug}/", (e) => {
   const parseH2AndSidebar = require(`${__hooks}/utils/parser.js`);
   const getNextPrevArticle = require(`${__hooks}/utils/getNextPrevArticle.js`);
   const getRelatedArticles = require(`${__hooks}/utils/getRelatedArticles.js`);
+  const escapeHtml = require(`${__hooks}/utils/escapeHtml.js`);
 
   try {
     // Cari artikel berdasarkan slug & status published
-    const article = $app.findFirstRecordByFilter("articles", "slug = {:slug}", {
-      slug: slug,
-    });
+    const article = $app.findFirstRecordByFilter(
+      "articles",
+      'slug = {:slug} && status = "published"',
+      {
+        slug: slug,
+      },
+    );
     const title = article.get("title");
     const author = article.get("author");
     const reading_time = article.get("reading_time");
@@ -48,7 +53,7 @@ routerAdd("GET", "/articles/{slug}/", (e) => {
 <html class="dark" data-theme="dark" lang="id">
   <head>
     <meta charset="utf-8" />
-    <title>${title}</title>
+    <title>${escapeHtml(title)}</title>
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />

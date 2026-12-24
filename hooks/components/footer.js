@@ -23,7 +23,7 @@ function footer() {
             target="_blank"
             >LinkedIn</a
           >
-          <a class="hover:text-primary transition-colors" href="#contact"
+          <a class="hover:text-primary transition-colors" href="/#contact"
             >Kontak</a
           >
         </div>

@@ -1,8 +1,10 @@
+const escapeHtml = require(`${__hooks}/utils/escapeHtml.js`);
+
 function linkPrev(prev) {
   return `
           <a
             class="p-4 sm:p-5 rounded bg-surface-container border border-outline-variant/40 hover:border-primary/50 transition-colors group flex flex-col justify-between"
-            href="/articles/${prev.slug}/"
+            href="/articles/${encodeURIComponent(prev.slug)}/"
           >
             <span class="text-xs text-outline mb-1 font-mono"
               >← Artikel Sebelumnya</span
@@ -10,7 +12,7 @@ function linkPrev(prev) {
             <span
               class="text-sm sm:text-body-md font-medium text-on-surface group-hover:text-primary transition-colors"
             >
-              ${prev.title}
+              ${escapeHtml(prev.title)}
             </span>
           </a>
 
@@ -21,7 +23,7 @@ function linkNext(next) {
   return `
           <a
             class="p-4 sm:p-5 rounded bg-surface-container border border-outline-variant/40 hover:border-primary/50 transition-colors group flex flex-col justify-between md:text-right"
-            href="/articles/${next.slug}/"
+            href="/articles/${encodeURIComponent(next.slug)}/"
           >
             <span class="text-xs text-outline mb-1 font-mono"
               >Artikel Selanjutnya →</span
@@ -29,7 +31,7 @@ function linkNext(next) {
             <span
               class="text-sm sm:text-body-md font-medium text-on-surface group-hover:text-primary transition-colors"
             >
-              ${next.title}
+              ${escapeHtml(next.title)}
             </span>
           </a>
   `;

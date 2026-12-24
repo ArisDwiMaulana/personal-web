@@ -6,12 +6,12 @@ function getNextPrevArticle(currentRecord) {
 
   if (!rawDate) return { prev, next };
 
-  // 1. CARI ARTIKEL SEBELUMNYA (Urutkan "-date" agar dapat artikel terdekat sebelum tanggal ini)
+  // 1. CARI ARTIKEL SEBELUMNYA (artikel lebih lama terdekat)
   try {
     const prevRecords = $app.findRecordsByFilter(
       "articles",
-      "date > {:dateTarget}",
-      "date", // Sort descending
+      'date < {:dateTarget} && status = "published"',
+      "-date", // Sort descending
       1, // Limit 1
       0, // Offset 0
       { dateTarget: rawDate },
@@ -28,12 +28,12 @@ function getNextPrevArticle(currentRecord) {
     prev = null;
   }
 
-  // 2. CARI ARTIKEL SELANJUTNYA (Urutkan "date" agar dapat artikel terdekat setelah tanggal ini)
+  // 2. CARI ARTIKEL SELANJUTNYA (artikel lebih baru terdekat)
   try {
     const nextRecords = $app.findRecordsByFilter(
       "articles",
-      "date < {:dateTarget}",
-      "-date", // Sort ascending
+      'date > {:dateTarget} && status = "published"',
+      "date", // Sort ascending
       1, // Limit 1
       0, // Offset 0
       { dateTarget: rawDate },

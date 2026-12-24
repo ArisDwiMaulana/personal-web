@@ -1,3 +1,5 @@
+const escapeHtml = require(`${__hooks}/utils/escapeHtml.js`);
+
 function breadcrumb(title) {
   return `
   <!-- 1. URL Path Indicator & Breadcrumb Simulation -->
@@ -11,7 +13,7 @@ function breadcrumb(title) {
         <a class="hover:text-primary transition-colors" href="../">Articles</a>
         <span class="text-outline-variant">/</span>
         <span class="text-on-surface-variant font-medium"
-          >${title}</span
+          >${escapeHtml(title)}</span
         >
       </nav>
 

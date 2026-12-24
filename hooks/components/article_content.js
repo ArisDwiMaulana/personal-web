@@ -7,7 +7,7 @@ function article_content(content) {
       prose-code:text-secondary prose-code:bg-surface-container 
       prose-pre:bg-surface-container-low">
       ${content}
-    <article/>
+    </article>
   </div>
 `;
 }

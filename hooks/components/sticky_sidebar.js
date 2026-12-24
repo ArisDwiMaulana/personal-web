@@ -1,11 +1,13 @@
+const escapeHtml = require(`${__hooks}/utils/escapeHtml.js`);
+
 function sticky_sidebar(items, relatedArticles) {
   let anchor = ``;
   items.forEach((element, index) => {
     anchor += `
       <a
         class="block py-1 text-on-surface-variant hover:text-primary transition-colors"
-        href="#${element.targetId}">
-        ${index + 1}. ${element.text}
+        href="#${escapeHtml(element.targetId)}">
+        ${index + 1}. ${escapeHtml(element.text)}
       </a>
  
     `;
@@ -18,14 +20,14 @@ function sticky_sidebar(items, relatedArticles) {
   } else {
     relatedArticles.forEach((article) => {
       related += `
-            <a class="block group py-1.5" href="/articles/${article.slug}">
+            <a class="block group py-1.5" href="/articles/${encodeURIComponent(article.slug)}/">
               <div
                 class="text-xs sm:text-body-sm text-on-surface group-hover:text-primary transition-colors font-medium mb-1"
               >
-                ${article.title}
+                ${escapeHtml(article.title)}
               </div>
               <div class="text-xs text-outline font-mono">
-                ${article.date.slice(0, 10)} · ${article.reading_time}
+                ${escapeHtml(article.date.slice(0, 10))} · ${escapeHtml(article.reading_time)}
               </div>
             </a>
             <div class="border-t border-outline-variant/20"></div>

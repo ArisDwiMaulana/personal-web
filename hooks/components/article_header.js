@@ -1,9 +1,11 @@
+const escapeHtml = require(`${__hooks}/utils/escapeHtml.js`);
+
 function tagOdd(item) {
   return `
           <span
             class="px-2.5 py-1 rounded text-xs sm:text-body-sm bg-secondary/10 text-secondary border border-secondary/30 font-mono"
           >
-            ${item}
+            ${escapeHtml(item)}
           </span>
 
   `;
@@ -14,7 +16,7 @@ function tagEven(item) {
           <span
             class="px-2.5 py-1 rounded text-xs sm:text-body-sm bg-surface-container text-on-surface-variant font-mono"
           >
-            ${item}
+            ${escapeHtml(item)}
           </span>
 
   `;
@@ -37,7 +39,7 @@ function article_header(tags, title, author, date, reading_time) {
         <h1
           class="text-2xl sm:text-3xl md:text-headline-lg font-headline-lg text-on-surface mb-6 tracking-tight leading-tight md:text-[36px] font-semibold"
         >
-          ${title}
+          ${escapeHtml(title)}
         </h1>
         <div
           class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-outline-variant/30"
@@ -50,14 +52,14 @@ function article_header(tags, title, author, date, reading_time) {
             </div>
             <div>
               <div class="font-medium text-on-surface text-sm sm:text-body-md">
-                ${author}
+                ${escapeHtml(author)}
               </div>
               <div
                 class="text-xs sm:text-body-sm text-outline flex items-center gap-1.5 font-mono"
               >
-                <span>${date}</span>
+                <span>${escapeHtml(date)}</span>
                 <span>·</span>
-                <span>${reading_time}</span>
+                <span>${escapeHtml(reading_time)}</span>
               </div>
             </div>
           </div>
