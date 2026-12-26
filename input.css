@@ -116,6 +116,8 @@
   --text-label-mono-sm: 11px;
   --text-label-mono-sm--line-height: 14px;
   --text-label-mono-sm--letter-spacing: 0.04em;
+  
+  --color-card: var(--color-card);
 }
 
 /* ====================================================
@@ -215,6 +217,8 @@
   --color-warning: #f59e0b;
   --color-warning-content: #451a03;
   --color-error-content: #450a0a;
+  
+  --color-card:#202024;
 }
 
 /* ====================================================
@@ -313,6 +317,8 @@
   --color-warning: #d97706;
   --color-warning-content: #ffffff;
   --color-error-content: #ffffff;
+  
+  --color-card:#ffffff;
 }
 
 /* Material Symbols and custom UI utilities */
