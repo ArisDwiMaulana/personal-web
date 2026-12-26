@@ -131,3 +131,105 @@ fetch(
     card_body.innerHTML = articleCards;
   })
   .catch((err) => console.log(err));
+
+// Learning progress (Aktivitas Belajar)
+function renderLearningItem(item, isCompleted) {
+  const current = Number(item.progress_current) || 0;
+  const total = Number(item.progress_total) || 0;
+  const percent =
+    total > 0
+      ? Math.min(100, Math.max(0, Math.round((current / total) * 100)))
+      : isCompleted
+        ? 100
+        : 0;
+  const unit = (item.progress_label || "").trim();
+  const label =
+    total > 0
+      ? unit
+        ? `${current}/${total} ${unit}`
+        : `${current}/${total}`
+      : isCompleted
+        ? "Selesai (100%)"
+        : `${percent}%`;
+
+  const titleHtml = isCompleted
+    ? `<span class="inline-flex items-start gap-2 text-sm sm:text-body-md text-on-surface font-medium min-w-0">
+         <span class="material-symbols-outlined text-primary mt-0.5 shrink-0">check_circle</span>
+         <span>${escapeHtml(item.title)}</span>
+       </span>`
+    : `<span class="text-sm sm:text-body-md text-on-surface font-medium min-w-0">${escapeHtml(item.title)}</span>`;
+
+  return `
+    <div class="py-4 space-y-2">
+      <div class="flex items-start justify-between gap-3">
+        ${titleHtml}
+        <span class="text-primary/75 text-xs sm:text-body-sm font-mono font-semibold shrink-0">${escapeHtml(label)}</span>
+      </div>
+      <div class="w-full bg-outline/40 h-2 rounded-full overflow-hidden">
+        <div
+          class="bg-primary/75 h-full rounded-full transition-all duration-500"
+          style="width: ${percent}%"
+        ></div>
+      </div>
+      ${
+        item.description
+          ? `<p class="text-xs sm:text-body-sm text-on-surface-variant">${escapeHtml(item.description)}</p>`
+          : ""
+      }
+    </div>
+  `;
+}
+
+function renderLearningColumn(containerId, items, isCompleted) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+
+  if (items.length === 0) {
+    container.innerHTML = `<p class="text-xs sm:text-body-sm text-on-surface-variant font-mono py-4">Belum ada data aktivitas.</p>`;
+    return;
+  }
+
+  const grouped = new Map();
+  for (const item of items) {
+    const key = item.platform || "Lainnya";
+    if (!grouped.has(key)) grouped.set(key, []);
+    grouped.get(key).push(item);
+  }
+
+  let html = "";
+  for (const [platform, courses] of grouped.entries()) {
+    html += `
+      <div class="bg-card border-y border-r border-outline/30 border-l-4 border-l-secondary/60 rounded-lg overflow-hidden">
+        <div class="bg-secondary/5 border-b border-outline-variant px-4 sm:px-5 py-2.5">
+          <p class="font-label-mono-sm text-label-mono-sm font-semibold uppercase text-secondary">${escapeHtml(platform)}</p>
+        </div>
+        <div class="px-4 sm:px-5 divide-y divide-outline-variant">
+          ${courses.map((c) => renderLearningItem(c, isCompleted)).join("")}
+        </div>
+      </div>
+    `;
+  }
+  container.innerHTML = html;
+}
+
+fetch("/api/collections/learning_progress/records?perPage=200&sort=sort_order")
+  .then((response) => {
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    return response.json();
+  })
+  .then((data) => {
+    const items = Array.isArray(data.items) ? data.items : [];
+    renderLearningColumn(
+      "learning-in-progress",
+      items.filter((i) => i.status === "in_progress"),
+      false,
+    );
+    renderLearningColumn(
+      "learning-completed",
+      items.filter((i) => i.status === "completed"),
+      true,
+    );
+  })
+  .catch((err) => console.error("Gagal memuat learning_progress:", err));
