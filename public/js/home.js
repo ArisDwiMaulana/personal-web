@@ -11,37 +11,59 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /**
- * Contact Form Handler
+ * Contact Form Handler (saves to PocketBase `messages` collection)
  */
 function initContactForm() {
   const form = document.querySelector("form[data-contact-form]");
   if (!form) return;
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const nameInput = form.querySelector("#caller_name");
     const emailInput = form.querySelector("#caller_email");
     const messageInput = form.querySelector("#transmission_body");
+    const honeypotInput = form.querySelector("#contact_website");
+    const submitBtn = form.querySelector('button[type="submit"]');
 
-    if (
-      !nameInput?.value.trim() ||
-      !emailInput?.value.trim() ||
-      !messageInput?.value.trim()
-    ) {
+    // Honeypot terisi => anggap bot spam, diam-diam reset
+    if (honeypotInput && honeypotInput.value.trim() !== "") {
+      showToast("Pesan Anda telah terkirim.", "success");
+      form.reset();
+      return;
+    }
+
+    const name = nameInput?.value.trim() || "";
+    const email = emailInput?.value.trim() || "";
+    const message = messageInput?.value.trim() || "";
+
+    if (!name || !email || !message) {
       showToast("Harap lengkapi semua kolom yang tersedia.", "error");
       return;
     }
 
-    const senderName = nameInput.value.trim();
-    const senderEmail = emailInput.value.trim();
-    const senderMessage = messageInput.value.trim();
-    const subject = encodeURIComponent(`Pesan dari ${senderName}`);
-    const body = encodeURIComponent(
-      `Nama: ${senderName}\nEmail: ${senderEmail}\n\n${senderMessage}`,
-    );
-    window.location.href = `mailto:aris@seclog.dev?subject=${subject}&body=${body}`;
-    showToast("Membuka aplikasi email Anda...", "info");
-    form.reset();
+    if (submitBtn) submitBtn.disabled = true;
+    try {
+      const response = await fetch("/api/collections/messages/records", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      showToast(`Terima kasih, ${name}! Pesan Anda telah terkirim.`, "success");
+      form.reset();
+    } catch (err) {
+      console.error("Gagal mengirim pesan:", err);
+      showToast(
+        "Gagal mengirim pesan. Silakan kirim langsung ke email.",
+        "error",
+      );
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
   });
 }
 

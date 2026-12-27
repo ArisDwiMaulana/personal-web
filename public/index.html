@@ -320,22 +320,34 @@
         ></div>
       </section>
 
-      <!-- 5. Direct Email Contact Section -->
+      <!-- 5. Comments / Feedback Section -->
       <section class="space-y-6 w-full mx-auto" id="contact">
         <div class="border-l-2 border-secondary pl-4">
           <h2
             class="text-2xl sm:text-headline-lg text-on-surface font-headline-lg font-semibold"
           >
-            Kirim Pesan
+            Komentar &amp; Masukan
           </h2>
           <p class="text-sm sm:text-body-md text-on-surface-variant mt-1">
-            Kirimi saya pertanyaan, saran, kritik atau sekedar menyapa.
+            Tinggalkan komentar, pertanyaan, atau saran seputar artikel dan
+            catatan belajar saya.
           </p>
         </div>
+
         <div
           class="bg-surface-container-low border border-outline-variant rounded p-5 sm:p-6 md:p-8"
         >
           <form class="space-y-5" data-contact-form>
+            <!-- Honeypot anti-spam -->
+            <input
+              type="text"
+              name="website"
+              id="contact_website"
+              class="hidden"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+            />
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
               <div class="space-y-2">
                 <label
@@ -370,36 +382,24 @@
               <label
                 class="block text-sm sm:text-body-md font-medium text-on-surface"
                 for="transmission_body"
-                >Pesan</label
+                >Komentar / Masukan</label
               >
               <textarea
                 class="w-full bg-surface-container-lowest border border-outline-variant rounded p-3 text-on-surface font-body-md text-sm placeholder:text-outline focus:outline-none focus:border-primary transition-colors resize-y"
                 id="transmission_body"
-                placeholder="Tuliskan pesan atau pertanyaan Anda di sini..."
+                placeholder="Tuliskan komentar, pertanyaan, atau saran Anda di sini..."
                 required=""
                 rows="4"
               ></textarea>
             </div>
-            <div
-              class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2"
-            >
+            <div class="pt-2">
               <button
                 class="px-5 py-2.5 rounded bg-primary text-on-primary-fixed hover:bg-primary-fixed font-medium text-sm sm:text-body-md flex items-center justify-center gap-2 transition-colors cursor-pointer w-full sm:w-auto"
                 type="submit"
               >
-                <span>Kirim Pesan</span>
+                <span>Kirim Komentar</span>
                 <span class="material-symbols-outlined text-sm">send</span>
               </button>
-              <div
-                class="text-xs sm:text-body-sm text-on-surface-variant font-mono"
-              >
-                Email langsung:
-                <a
-                  class="text-primary hover:underline font-mono"
-                  href="mailto:aris@seclog.dev"
-                  >aris@seclog.dev</a
-                >
-              </div>
             </div>
           </form>
         </div>
@@ -431,9 +431,13 @@
             target="_blank"
             >LinkedIn</a
           >
-          <a class="hover:text-primary transition-colors" href="#contact"
-            >Kontak</a
+          <button
+            type="button"
+            data-email-modal-trigger
+            class="hover:text-primary transition-colors cursor-pointer"
           >
+            Email
+          </button>
         </div>
       </div>
     </footer>

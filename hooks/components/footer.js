@@ -23,9 +23,13 @@ function footer() {
             target="_blank"
             >LinkedIn</a
           >
-          <a class="hover:text-primary transition-colors" href="/#contact"
-            >Kontak</a
+          <button
+            type="button"
+            data-email-modal-trigger
+            class="hover:text-primary transition-colors cursor-pointer"
           >
+            Email
+          </button>
         </div>
       </div>
     </footer>
