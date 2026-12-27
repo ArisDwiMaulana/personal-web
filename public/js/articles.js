@@ -32,7 +32,7 @@ function fetchArticles() {
 
   if (state.category && state.category !== "semua") {
     const safeCategory = escapeFilterValue(state.category);
-    filters.push(`tags ~ "${safeCategory}"`);
+    filters.push(`category = "${safeCategory}"`);
   }
 
   if (state.q) {
@@ -129,34 +129,35 @@ function renderCards(items) {
 }
 
 function renderDropDownItems() {
-  const selectTag = document.getElementById("filter-input");
-  if (!selectTag) {
+  const selectCategory = document.getElementById("filter-input");
+  if (!selectCategory) {
     return;
   }
 
   fetch(
-    `/api/collections/articles/records?fields=tags&perPage=500&filter=${encodeURIComponent('status = "published"')}`,
+    `/api/collections/articles/records?fields=category&perPage=500&filter=${encodeURIComponent('status = "published"')}`,
   )
     .then((res) => res.json())
     .then((data) => {
-      // 1. Ambil semua tag dari artikel dan gabungkan
-      const allTags = data.items
-        .flatMap((item) => (item.tags ? item.tags.trim().split(/\s+/) : []))
-        .filter((tag) => tag.length > 0);
+      // Ambil kategori unik dari artikel yang sudah tayang
+      const uniqueCategories = [
+        ...new Set(
+          (Array.isArray(data.items) ? data.items : [])
+            .map((item) => (item.category || "").trim())
+            .filter((category) => category.length > 0),
+        ),
+      ].sort();
 
-      // 2. Ambil hanya tag yang unik (hapus duplikat)
-      const uniqueTags = [...new Set(allTags)].sort();
-
-      // 3. Masukkan ke dalam dropdown
-      let optionsHtml = `<option selected value="semua">Semua</option>`;
-      uniqueTags.forEach((tag) => {
-        const safeTag = escapeHtml(tag);
-        optionsHtml += `<option value="${safeTag}">${safeTag}</option>`;
+      let optionsHtml = `<option selected value="semua">Semua Kategori</option>`;
+      uniqueCategories.forEach((category) => {
+        const safeCategory = escapeHtml(category);
+        const label = safeCategory.charAt(0).toUpperCase() + safeCategory.slice(1);
+        optionsHtml += `<option value="${safeCategory}">${label}</option>`;
       });
 
-      selectTag.innerHTML = optionsHtml;
+      selectCategory.innerHTML = optionsHtml;
     })
-    .catch((err) => console.error("Gagal memuat tag:", err));
+    .catch((err) => console.error("Gagal memuat kategori:", err));
 }
 
 /**
