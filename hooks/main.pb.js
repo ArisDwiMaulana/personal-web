@@ -53,6 +53,7 @@ routerAdd("GET", "/articles/{slug}/", (e) => {
 <html class="dark" data-theme="dark" lang="id">
   <head>
     <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>${escapeHtml(title)}</title>
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com" rel="preconnect" />
@@ -66,7 +67,7 @@ routerAdd("GET", "/articles/{slug}/", (e) => {
     <!-- CSS Tailwind yang sudah diproses -->
     <link rel="stylesheet" href="/output.css" />
   </head>
-  <body class="bg-background text-on-surface p-6">
+  <body class="bg-background text-on-surface p-3 sm:p-6">
     ${renderHeader}
     <main class="grow max-w-7xl w-full mx-auto px-4 md:px-6 py-6 md:py-8">
       ${renderBreadcrumb}
