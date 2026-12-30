@@ -7,7 +7,7 @@ function footer() {
       <div
         class="flex flex-col sm:flex-row justify-between items-center w-full px-4 sm:px-6 py-6 max-w-7xl mx-auto gap-4 text-xs sm:text-body-sm text-on-surface-variant font-mono text-center sm:text-left"
       >
-        <div>© 2025 Aris Dwi M. Dibuat dengan cermat untuk berbagi pengetahuan.</div>
+        <div>© 2026 Aris Dwi M. Dibuat dengan cermat untuk berbagi pengetahuan.</div>
         <div class="flex items-center gap-4 sm:gap-6">
           <a
             class="hover:text-primary transition-colors"
