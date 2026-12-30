@@ -97,3 +97,29 @@ routerAdd("GET", "/articles/{slug}/", (e) => {
     );
   }
 });
+
+// Rate limit komentar: maksimal 3 komentar per IP per 10 menit
+onRecordCreateRequest((e) => {
+  const WINDOW_MS = 10 * 60 * 1000;
+  const MAX_REQUESTS = 3;
+  const ip = e.realIP() || "unknown";
+  const key = `msg_rl_${ip}`;
+  const now = Date.now();
+  const store = e.app.store();
+
+  const existing = store.get(key);
+  const recent = Array.isArray(existing)
+    ? existing.filter((ts) => now - ts < WINDOW_MS)
+    : [];
+
+  if (recent.length >= MAX_REQUESTS) {
+    throw new TooManyRequestsError(
+      "Terlalu banyak komentar dalam waktu singkat. Coba lagi nanti.",
+    );
+  }
+
+  recent.push(now);
+  store.set(key, recent);
+
+  return e.next();
+}, "messages");

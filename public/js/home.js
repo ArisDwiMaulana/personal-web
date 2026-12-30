@@ -17,27 +17,34 @@ function initContactForm() {
   const form = document.querySelector("form[data-contact-form]");
   if (!form) return;
 
+  const formLoadedAt = Date.now();
+  const MIN_SUBMIT_DELAY_MS = 3000;
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const nameInput = form.querySelector("#caller_name");
-    const emailInput = form.querySelector("#caller_email");
     const messageInput = form.querySelector("#transmission_body");
     const honeypotInput = form.querySelector("#contact_website");
     const submitBtn = form.querySelector('button[type="submit"]');
 
     // Honeypot terisi => anggap bot spam, diam-diam reset
     if (honeypotInput && honeypotInput.value.trim() !== "") {
-      showToast("Pesan Anda telah terkirim.", "success");
+      showToast("Komentar Anda telah terkirim.", "success");
       form.reset();
       return;
     }
 
-    const name = nameInput?.value.trim() || "";
-    const email = emailInput?.value.trim() || "";
+    // Time-trap: tolak submit yang terlalu cepat (< 3 detik setelah halaman dibuka)
+    if (Date.now() - formLoadedAt < MIN_SUBMIT_DELAY_MS) {
+      showToast("Tunggu sebentar sebelum mengirim komentar.", "info");
+      return;
+    }
+
+    const name = nameInput?.value.trim() || "Anonim";
     const message = messageInput?.value.trim() || "";
 
-    if (!name || !email || !message) {
-      showToast("Harap lengkapi semua kolom yang tersedia.", "error");
+    if (!message) {
+      showToast("Harap tuliskan komentar atau masukan Anda.", "error");
       return;
     }
 
@@ -46,21 +53,31 @@ function initContactForm() {
       const response = await fetch("/api/collections/messages/records", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message }),
+        body: JSON.stringify({ name, message }),
       });
+
+      if (response.status === 429) {
+        showToast(
+          "Terlalu banyak komentar dalam waktu singkat. Coba lagi nanti.",
+          "error",
+        );
+        return;
+      }
 
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}`);
       }
 
-      showToast(`Terima kasih, ${name}! Pesan Anda telah terkirim.`, "success");
+      showToast(
+        name === "Anonim"
+          ? "Terima kasih! Komentar Anda telah terkirim."
+          : `Terima kasih, ${name}! Komentar Anda telah terkirim.`,
+        "success",
+      );
       form.reset();
     } catch (err) {
-      console.error("Gagal mengirim pesan:", err);
-      showToast(
-        "Gagal mengirim pesan. Silakan kirim langsung ke email.",
-        "error",
-      );
+      console.error("Gagal mengirim komentar:", err);
+      showToast("Gagal mengirim komentar. Silakan coba lagi.", "error");
     } finally {
       if (submitBtn) submitBtn.disabled = false;
     }

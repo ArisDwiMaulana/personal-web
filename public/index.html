@@ -348,35 +348,19 @@
               autocomplete="off"
               aria-hidden="true"
             />
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-              <div class="space-y-2">
-                <label
-                  class="block text-sm sm:text-body-md font-medium text-on-surface"
-                  for="caller_name"
-                  >Nama</label
-                >
-                <input
-                  class="w-full bg-surface-container-lowest border border-outline-variant rounded px-3.5 py-2.5 text-on-surface font-body-md placeholder:text-outline focus:outline-none focus:border-primary transition-colors text-sm"
-                  id="caller_name"
-                  placeholder="Nama Anda"
-                  required=""
-                  type="text"
-                />
-              </div>
-              <div class="space-y-2">
-                <label
-                  class="block text-sm sm:text-body-md font-medium text-on-surface"
-                  for="caller_email"
-                  >Email</label
-                >
-                <input
-                  class="w-full bg-surface-container-lowest border border-outline-variant rounded px-3.5 py-2.5 text-on-surface font-body-md placeholder:text-outline focus:outline-none focus:border-primary transition-colors text-sm"
-                  id="caller_email"
-                  placeholder="email@domain.com"
-                  required=""
-                  type="email"
-                />
-              </div>
+            <div class="space-y-2">
+              <label
+                class="block text-sm sm:text-body-md font-medium text-on-surface"
+                for="caller_name"
+                >Nama <span class="text-on-surface-variant font-normal">(opsional)</span></label
+              >
+              <input
+                class="w-full bg-surface-container-lowest border border-outline-variant rounded px-3.5 py-2.5 text-on-surface font-body-md placeholder:text-outline focus:outline-none focus:border-primary transition-colors text-sm"
+                id="caller_name"
+                maxlength="60"
+                placeholder="Nama atau panggilan (kosongkan untuk Anonim)"
+                type="text"
+              />
             </div>
             <div class="space-y-2">
               <label
@@ -387,6 +371,7 @@
               <textarea
                 class="w-full bg-surface-container-lowest border border-outline-variant rounded p-3 text-on-surface font-body-md text-sm placeholder:text-outline focus:outline-none focus:border-primary transition-colors resize-y"
                 id="transmission_body"
+                maxlength="2000"
                 placeholder="Tuliskan komentar, pertanyaan, atau saran Anda di sini..."
                 required=""
                 rows="4"
