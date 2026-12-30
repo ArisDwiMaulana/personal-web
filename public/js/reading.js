@@ -7,7 +7,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   initThemeController();
   initShareButton();
-  initBookmarkButton();
   initTableOfContentsScrollSpy();
   addMarginScroll();
 });
@@ -55,48 +54,6 @@ function initShareButton() {
         .catch(() => {
           showToast("Gagal menyalin tautan artikel", "error");
         });
-    }
-  });
-}
-
-/**
- * Bookmark Button Handler with Local Storage Persistence
- */
-function initBookmarkButton() {
-  const bookmarkBtn = document.querySelector('button[title*="Simpan"]');
-  if (!bookmarkBtn) return;
-
-  const storageKey =
-    "seclog_bookmark_" +
-    (window.location.pathname.split("/").filter(Boolean).pop() || "article");
-  let isBookmarked = localStorage.getItem(storageKey) === "true";
-
-  function updateButtonState(bookmarked) {
-    const icon = bookmarkBtn.querySelector(".material-symbols-outlined");
-    const label = bookmarkBtn.querySelector("span:last-child");
-    if (bookmarked) {
-      if (icon) icon.textContent = "bookmark_added";
-      if (label) label.textContent = "Tersimpan";
-      bookmarkBtn.classList.add("border-primary", "text-primary");
-    } else {
-      if (icon) icon.textContent = "bookmark";
-      if (label) label.textContent = "Simpan";
-      bookmarkBtn.classList.remove("border-primary", "text-primary");
-    }
-  }
-
-  // Set initial state
-  updateButtonState(isBookmarked);
-
-  bookmarkBtn.addEventListener("click", () => {
-    isBookmarked = !isBookmarked;
-    localStorage.setItem(storageKey, isBookmarked ? "true" : "false");
-    updateButtonState(isBookmarked);
-
-    if (isBookmarked) {
-      showToast("Artikel disimpan ke daftar bacaan lokal", "success");
-    } else {
-      showToast("Artikel dihapus dari daftar bacaan", "info");
     }
   });
 }

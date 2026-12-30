@@ -61,7 +61,7 @@ function bottom_nav(prevArticle, nextArticle) {
           ${anchorNext}
         </div>
 
-        <!-- Diskusi & Feedback -->
+        <!-- Komentar & Masukan -->
         <div
           class="p-5 sm:p-6 rounded bg-surface-container border border-outline-variant/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6"
         >
@@ -69,17 +69,17 @@ function bottom_nav(prevArticle, nextArticle) {
             <h3
               class="text-base sm:text-headline-sm font-medium text-on-surface"
             >
-              Diskusi &amp; Tanggapan
+              Komentar &amp; Masukan
             </h3>
             <p class="text-xs sm:text-body-sm text-on-surface-variant max-w-xl">
-              Punya pertanyaan seputar panduan konfigurasi ini atau ingin
-              berbagi pengalaman? Berikan tanggapan Anda.
+              Punya pertanyaan atau saran seputar tulisan ini? Tinggalkan
+              masukan di halaman beranda.
             </p>
           </div>
           <div class="flex items-center gap-3 shrink-0 w-full sm:w-auto">
             <a
               class="px-4 py-2 rounded bg-surface-container-high border border-outline-variant text-xs sm:text-body-sm text-on-surface hover:text-primary hover:border-primary transition-colors w-full sm:w-auto text-center"
-              href="../../#contact"
+              href="/#contact"
             >
               Tulis Komentar
             </a>

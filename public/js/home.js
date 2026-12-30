@@ -149,8 +149,8 @@ function articleCard(tanggal, judul, deskripsi, slug) {
   `;
 }
 
-// fetch newest articles
-fetch(
+// fetch newest articles & learning progress, then re-align #hash scroll
+const articlesReady = fetch(
   `/api/collections/articles/records?perPage=3&sort=-date&filter=${encodeURIComponent('status = "published"')}`,
 )
   .then((response) => response.json())
@@ -251,7 +251,9 @@ function renderLearningColumn(containerId, items, isCompleted) {
   container.innerHTML = html;
 }
 
-fetch("/api/collections/learning_progress/records?perPage=200&sort=sort_order")
+const learningReady = fetch(
+  "/api/collections/learning_progress/records?perPage=200&sort=sort_order",
+)
   .then((response) => {
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
@@ -272,3 +274,12 @@ fetch("/api/collections/learning_progress/records?perPage=200&sort=sort_order")
     );
   })
   .catch((err) => console.error("Gagal memuat learning_progress:", err));
+
+// Re-scroll to hash (e.g. /#contact) after dynamic sections finish rendering
+Promise.allSettled([articlesReady, learningReady]).then(() => {
+  if (!window.location.hash) return;
+  const target = document.querySelector(window.location.hash);
+  if (target) {
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+});

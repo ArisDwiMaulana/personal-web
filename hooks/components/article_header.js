@@ -71,15 +71,6 @@ function article_header(tags, title, author, date, reading_time) {
               <span class="material-symbols-outlined text-[16px]">share</span>
               <span>Bagikan</span>
             </button>
-            <button
-              class="flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-on-surface text-xs sm:text-body-sm transition-colors cursor-pointer"
-              title="Simpan Artikel"
-            >
-              <span class="material-symbols-outlined text-[16px]"
-                >bookmark</span
-              >
-              <span>Simpan</span>
-            </button>
           </div>
         </div>
       </header>

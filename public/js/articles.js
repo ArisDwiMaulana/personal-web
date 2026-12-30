@@ -56,19 +56,48 @@ function fetchArticles() {
     .catch((err) => console.error("Gagal mengambil data artikel:", err));
 }
 
-function articleCard(tanggal, waktuBaca, judul, deskripsi, slug, tag) {
+function articleCard(
+  tanggal,
+  waktuBaca,
+  judul,
+  deskripsi,
+  slug,
+  tag,
+  category,
+) {
   const safeSlug = encodeURIComponent(slug);
+  const safeCategory = (category || "").trim();
+  const categoryLabel = safeCategory
+    ? safeCategory.charAt(0).toUpperCase() + safeCategory.slice(1)
+    : "";
+  const categoryBadge = categoryLabel
+    ? `<span class="px-2 py-0.5 rounded text-[11px] bg-secondary/10 text-secondary border border-secondary/30 font-mono shrink-0">${escapeHtml(categoryLabel)}</span>`
+    : "";
+
+  const tagChips = (tag || "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map(
+      (t) =>
+        `<span class="px-2 py-0.5 rounded bg-surface-container border border-outline-variant text-on-surface-variant text-[11px] font-mono">${escapeHtml(t)}</span>`,
+    )
+    .join("");
+
   return `
         <article
           class="group bg-surface-container-low border border-outline-variant hover:border-primary transition-all duration-150 rounded-xl p-5 sm:p-6 flex flex-col justify-between"
         >
           <div class="space-y-3">
             <div
-              class="flex items-center gap-2 text-xs text-on-surface-variant font-mono"
+              class="flex flex-wrap items-center justify-between gap-2 text-xs text-on-surface-variant font-mono"
             >
-              <span>${escapeHtml(tanggal)}</span>
-              <span>•</span>
-              <span>${escapeHtml(waktuBaca)}</span>
+              <div class="flex items-center gap-2">
+                <span>${escapeHtml(tanggal)}</span>
+                <span>•</span>
+                <span>${escapeHtml(waktuBaca)}</span>
+              </div>
+              ${categoryBadge}
             </div>
             <h2
               class="text-base sm:text-headline-sm font-headline-sm text-on-surface group-hover:text-primary transition-colors leading-snug font-medium"
@@ -86,12 +115,9 @@ function articleCard(tanggal, waktuBaca, judul, deskripsi, slug, tag) {
             </p>
           </div>
           <div
-            class="mt-6 pt-4 border-t border-outline-variant flex flex-col text-xs text-on-surface-variant"
+            class="mt-6 pt-4 border-t border-outline-variant flex flex-col gap-3 text-xs text-on-surface-variant"
           >
-            <div class="flex gap-2 font-mono">
-              <span>${escapeHtml(tag)}</span>
-            </div>
-            <br>
+            ${tagChips ? `<div class="flex flex-wrap gap-1.5">${tagChips}</div>` : ""}
             <a
               class="text-primary font-medium group-hover:underline inline-flex items-center gap-1"
               href="/articles/${safeSlug}/"
@@ -123,6 +149,7 @@ function renderCards(items) {
       item.summary,
       item.slug,
       item.tags,
+      item.category,
     );
   });
   card_body.innerHTML = articleCards;
