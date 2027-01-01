@@ -123,7 +123,7 @@ function fallbackCopyText(text) {
   try {
     const ok = document.execCommand("copy");
     if (ok) {
-      showToast("Alamat email disalin ke papan klip.", "success");
+      showToast("Alamat email disalin ke clipboard.", "success");
     } else {
       showToast("Gagal menyalin alamat email.", "error");
     }
@@ -139,7 +139,7 @@ function copyText(text) {
     navigator.clipboard
       .writeText(text)
       .then(() => {
-        showToast("Alamat email disalin ke papan klip.", "success");
+        showToast("Alamat email disalin ke clipboard.", "success");
       })
       .catch(() => {
         fallbackCopyText(text);
@@ -202,7 +202,7 @@ function openEmailModal() {
         </div>
 
         <div class="space-y-2 pt-3 border-t border-outline-variant">
-          <span class="block text-xs text-on-surface-variant font-mono uppercase tracking-wider">Tautan</span>
+          <span class="block text-xs text-on-surface-variant font-mono uppercase tracking-wider">Links</span>
           <div class="flex flex-wrap items-center gap-3 text-xs sm:text-body-sm font-mono">
             <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://github.com" rel="noreferrer" target="_blank">GitHub</a>
             <span class="text-outline-variant">•</span>

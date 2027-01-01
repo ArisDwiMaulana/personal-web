@@ -49,10 +49,10 @@ function initShareButton() {
       navigator.clipboard
         .writeText(window.location.href)
         .then(() => {
-          showToast("Tautan artikel disalin ke papan klip", "success");
+          showToast("Link artikel disalin ke clipboard", "success");
         })
         .catch(() => {
-          showToast("Gagal menyalin tautan artikel", "error");
+          showToast("Gagal menyalin link artikel", "error");
         });
     }
   });
