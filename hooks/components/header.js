@@ -5,7 +5,7 @@ function header() {
       class="bg-surface border-b border-outline-variant sticky top-0 z-50 transition-colors duration-200"
     >
       <div
-        class="flex justify-between items-center w-full px-4 sm:px-6 py-3 max-w-7xl mx-auto gap-2"
+        class="flex flex-col sm:flex-row sm:justify-between items-start sm:items-center w-full px-4 sm:px-6 py-3 max-w-7xl mx-auto gap-3 sm:gap-6"
       >
         <!-- Product Name / Brand Logo -->
         <a
@@ -16,15 +16,17 @@ function header() {
         </a>
 
         <!-- Navigation Links & Toggle -->
-        <div class="flex items-center gap-3 sm:gap-6">
-          <nav class="flex items-center gap-3 sm:gap-6 text-sm font-mono">
+        <div
+          class="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-6 border-t border-outline-variant/50 sm:border-t-0 pt-2 sm:pt-0"
+        >
+          <nav class="flex items-center gap-6 text-sm sm:text-body-md font-mono">
             <a
-              class="text-on-surface-variant hover:text-on-surface pb-1 transition-colors duration-150"
+              class="text-on-surface-variant hover:text-on-surface transition-colors font-medium pb-1"
               href="/"
               >Home</a
             >
             <a
-              class="text-on-surface-variant hover:text-on-surface pb-1 transition-colors duration-150"
+              class="text-on-surface-variant hover:text-on-surface transition-colors font-medium pb-1"
               href="/articles/"
               >Articles</a
             >
@@ -36,7 +38,7 @@ function header() {
           </nav>
 
           <div
-            class="border-l border-outline-variant pl-3 sm:pl-6 flex items-center gap-2"
+            class="border-l border-outline-variant pl-6 flex items-center shrink-0"
           >
             <label
               class="swap swap-rotate btn btn-ghost btn-circle btn-sm text-on-surface hover:text-primary transition-colors cursor-pointer"

@@ -65,7 +65,7 @@ routerAdd("GET", "/articles/{slug}/", (e) => {
     <script src="/js/shared.js"></script>
     <script src="/js/reading.js" defer></script>
     <!-- CSS Tailwind yang sudah diproses -->
-    <link rel="stylesheet" href="/output.css" />
+    <link rel="stylesheet" href="/output.css?v=20270101" />
   </head>
   <body class="bg-background text-on-surface p-3 sm:p-6">
     ${renderHeader}
