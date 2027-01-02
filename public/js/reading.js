@@ -1,5 +1,5 @@
 /**
- * Aris Dwi M. - Reading Article Page Controller (reading.js)
+ * Ardwim - Reading Article Page Controller (reading.js)
  */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -63,7 +63,7 @@ function initTableOfContentsScrollSpy() {
   const NORMAL_CLASS =
     "block py-1 text-on-surface-variant hover:text-primary transition-colors";
   const ACTIVE_CLASS =
-    "block py-1 text-primary font-medium transition-colors font-bold";
+    "block py-1 text-primary font-semibold transition-colors";
 
   const setActive = (activeLink) => {
     tocLinks.forEach((l) => {

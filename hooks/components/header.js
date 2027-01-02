@@ -2,7 +2,7 @@ function header() {
   return `
   <!-- ================= TOP NAV BAR (Shared Component) ================= -->
     <header
-      class="bg-surface border-b border-outline-variant sticky top-0 z-50 transition-colors duration-200"
+      class="bg-background border-b border-outline-variant sticky top-0 z-50 transition-colors duration-200"
     >
       <div
         class="flex flex-col sm:flex-row sm:justify-between items-start sm:items-center w-full px-4 sm:px-6 py-3 max-w-7xl mx-auto gap-3 sm:gap-6"
@@ -12,7 +12,7 @@ function header() {
           class="font-medium text-on-surface hover:text-primary transition-colors text-sm sm:text-base tracking-tight flex items-center gap-2 font-mono shrink-0"
           href="/"
         >
-          Aris Dwi M.
+          Ardwim
         </a>
 
         <!-- Navigation Links & Toggle -->
@@ -21,12 +21,12 @@ function header() {
         >
           <nav class="flex items-center gap-6 text-sm sm:text-body-md font-mono">
             <a
-              class="text-on-surface-variant hover:text-on-surface transition-colors font-medium pb-1"
+              class="text-on-surface-variant hover:text-on-surface transition-colors font-medium"
               href="/"
               >Home</a
             >
             <a
-              class="text-on-surface-variant hover:text-on-surface transition-colors font-medium pb-1"
+              class="text-on-surface-variant hover:text-on-surface transition-colors font-medium"
               href="/articles/"
               >Articles</a
             >

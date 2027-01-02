@@ -19,11 +19,11 @@
     <script src="/js/articles.js?v=20270102" defer></script>
   </head>
   <body
-    class="bg-background text-on-surface antialiased min-h-screen flex flex-col selection:bg-primary selection:text-surface-container-lowest font-body-md transition-colors duration-200 p-3 sm:p-6"
+    class="bg-background text-on-surface antialiased min-h-screen flex flex-col selection:bg-primary selection:text-surface-container-lowest font-body-md transition-colors duration-200"
   >
     <!-- TopNavBar (Shared Component) -->
     <header
-      class="bg-surface docked full-width top-0 border-b border-outline-variant sticky z-50 transition-colors duration-200"
+      class="bg-background docked full-width top-0 border-b border-outline-variant sticky z-50 transition-colors duration-200"
     >
       <div
         class="flex justify-between items-center w-full px-4 sm:px-6 py-3 max-w-7xl mx-auto gap-2"
@@ -32,11 +32,11 @@
           class="font-medium text-on-surface hover:text-primary transition-colors text-sm sm:text-base tracking-tight flex items-center gap-2 font-mono shrink-0"
           href="../"
         >
-          Aris Dwi M.
+          Ardwim
         </a>
 
         <div class="flex items-center gap-3 sm:gap-6">
-          <nav class="flex items-center gap-3 sm:gap-6 text-sm font-mono">
+          <nav class="flex items-center gap-3 sm:gap-6 text-sm sm:text-body-md font-mono">
             <a
               class="text-on-surface-variant hover:text-on-surface transition-colors font-medium"
               href="../"
@@ -88,7 +88,7 @@
 
     <!-- Main Canvas Container -->
     <main
-      class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12"
+      class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 pt-8 md:pt-12 pb-6"
     >
       <!-- 1. Header Section -->
       <section class="mb-8 sm:mb-10">
@@ -138,14 +138,14 @@
 
       <!-- 3. Articles Grid / Cards -->
       <section
-        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-8"
         id="articles-container"
       ></section>
 
-      <!-- 4. Pagination & RSS / Newsletter Subscription -->
-      <section class="space-y-8">
+      <!-- 4. Pagination -->
+      <section>
         <div
-          class="flex flex-col sm:flex-row items-center justify-between gap-4 py-6 border-t border-outline-variant"
+          class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 pb-2 border-t border-outline-variant"
         >
           <span
             id="pagination-info"
@@ -162,13 +162,13 @@
 
     <!-- Footer (Shared Component) -->
     <footer
-      class="w-full bg-surface-container-lowest border-t border-outline-variant mt-12 sm:mt-16 transition-colors duration-200"
+      class="w-full bg-background border-t border-outline-variant mt-6 sm:mt-8 transition-colors duration-200"
     >
       <div
         class="flex flex-col sm:flex-row justify-between items-center w-full px-4 sm:px-6 py-6 max-w-7xl mx-auto gap-4 text-xs sm:text-body-sm text-on-surface-variant font-mono text-center sm:text-left"
       >
         <div>
-          © 2026 Aris Dwi M. Dibuat dengan cermat untuk berbagi pengetahuan.
+          © 2026 Ardwim. Dibuat dengan cermat untuk berbagi pengetahuan.
         </div>
         <div class="flex items-center gap-4 sm:gap-6">
           <a

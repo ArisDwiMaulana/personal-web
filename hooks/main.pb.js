@@ -67,9 +67,9 @@ routerAdd("GET", "/articles/{slug}/", (e) => {
     <!-- CSS Tailwind yang sudah diproses -->
     <link rel="stylesheet" href="/output.css?v=20270102" />
   </head>
-  <body class="bg-background text-on-surface p-3 sm:p-6">
+  <body class="bg-background text-on-surface min-h-screen flex flex-col">
     ${renderHeader}
-    <main class="grow max-w-7xl w-full mx-auto px-4 md:px-6 py-6 md:py-8">
+    <main class="grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 md:py-8">
       ${renderBreadcrumb}
       ${renderArticleHeader}
 

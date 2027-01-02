@@ -37,7 +37,7 @@ function article_header(tags, title, author, date, reading_time) {
           ${tagsHtml}
         </div>
         <h1
-          class="text-2xl sm:text-3xl md:text-headline-lg font-headline-lg text-on-surface mb-6 tracking-tight leading-tight md:text-[36px] font-semibold"
+          class="text-2xl sm:text-3xl md:text-[36px] font-headline-lg text-on-surface mb-6 tracking-tight leading-tight font-semibold"
         >
           ${escapeHtml(title)}
         </h1>

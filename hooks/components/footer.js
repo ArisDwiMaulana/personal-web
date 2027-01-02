@@ -2,12 +2,12 @@ function footer() {
   return `
 <!-- Footer (Shared Component) -->
     <footer
-      class="w-full bg-surface-container-lowest border-t border-outline-variant mt-12 sm:mt-16 transition-colors duration-200"
+      class="w-full bg-background border-t border-outline-variant mt-12 sm:mt-16 transition-colors duration-200"
     >
       <div
         class="flex flex-col sm:flex-row justify-between items-center w-full px-4 sm:px-6 py-6 max-w-7xl mx-auto gap-4 text-xs sm:text-body-sm text-on-surface-variant font-mono text-center sm:text-left"
       >
-        <div>© 2026 Aris Dwi M. Dibuat dengan cermat untuk berbagi pengetahuan.</div>
+        <div>© 2026 Ardwim. Dibuat dengan cermat untuk berbagi pengetahuan.</div>
         <div class="flex items-center gap-4 sm:gap-6">
           <a
             class="hover:text-primary transition-colors"

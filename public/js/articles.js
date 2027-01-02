@@ -1,5 +1,5 @@
 /**
- * Aris Dwi M. - Articles Page Controller (articles.js)
+ * Ardwim - Articles Page Controller (articles.js)
  */
 
 // State terpusat untuk menangani pencarian, filter, dan pagination

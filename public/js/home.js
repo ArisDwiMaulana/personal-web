@@ -1,5 +1,5 @@
 /**
- * Aris Dwi M. - Home Page Controller (home.js)
+ * Ardwim - Home Page Controller (home.js)
  */
 
 document.addEventListener("DOMContentLoaded", () => {
