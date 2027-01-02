@@ -1,7 +1,5 @@
 /**
- * Adrian | SecLog - Home Page Controller (home.js)
- * Standalone JavaScript for Halaman Utama (index.html)
- * Tailwind CSS + DaisyUI Standalone Implementation
+ * Aris Dwi M. - Home Page Controller (home.js)
  */
 
 document.addEventListener("DOMContentLoaded", () => {

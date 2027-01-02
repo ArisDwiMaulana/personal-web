@@ -1,5 +1,5 @@
 /**
- * Adrian | SecLog - Articles Page Controller (articles.js)
+ * Aris Dwi M. - Articles Page Controller (articles.js)
  */
 
 // State terpusat untuk menangani pencarian, filter, dan pagination

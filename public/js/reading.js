@@ -1,7 +1,5 @@
 /**
- * Adrian | SecLog - Reading Article Page Controller (reading.js)
- * Standalone JavaScript for Halaman Reading (reading_article_clean_editorial_layout/index.html)
- * Tailwind CSS + DaisyUI Standalone Implementation
+ * Aris Dwi M. - Reading Article Page Controller (reading.js)
  */
 
 document.addEventListener("DOMContentLoaded", () => {

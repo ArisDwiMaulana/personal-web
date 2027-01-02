@@ -1363,7 +1363,27 @@ AllowedIPs = 10.0.0.2/32</code></pre>
   for (const item of learningSeed) {
     app.save(new Record(learningCollection, item));
   }
+
+  // Create messages collection (comments / feedback)
+  const messagesCollection = new Collection({
+    type: "base",
+    name: "messages",
+    listRule: null,
+    viewRule: null,
+    createRule: "",
+    updateRule: null,
+    deleteRule: null,
+    fields: [
+      { name: "name", type: "text", required: false, max: 60 },
+      { name: "message", type: "text", required: true, max: 2000 },
+      { name: "created", type: "autodate", onCreate: true, onUpdate: false },
+    ],
+  });
+  app.save(messagesCollection);
 }, (app) => {
+  try {
+    app.delete(app.findCollectionByNameOrId("messages"));
+  } catch (_) {}
   try {
     app.delete(app.findCollectionByNameOrId("learning_progress"));
   } catch (_) {}
