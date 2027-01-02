@@ -48,12 +48,23 @@ function fetchArticles() {
   }
 
   fetch(`/api/collections/articles/records?${queryParams}`)
-    .then((response) => response.json())
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      return response.json();
+    })
     .then((data) => {
       renderCards(data.items);
       renderPagination(data);
     })
-    .catch((err) => console.error("Gagal mengambil data artikel:", err));
+    .catch((err) => {
+      console.error("Gagal mengambil data artikel:", err);
+      const cardBody = document.getElementById("articles-container");
+      if (cardBody) {
+        cardBody.innerHTML = `<p class="col-span-full text-center text-error font-mono py-12">Gagal memuat artikel. Silakan coba beberapa saat lagi.</p>`;
+      }
+    });
 }
 
 function articleCard(

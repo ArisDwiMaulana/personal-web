@@ -110,7 +110,11 @@ function escapeHtml(value) {
     .replace(/'/g, "&#39;");
 }
 
-function fallbackCopyText(text) {
+function fallbackCopyText(
+  text,
+  successMsg = "Alamat email disalin ke clipboard.",
+  errorMsg = "Gagal menyalin alamat email.",
+) {
   const textarea = document.createElement("textarea");
   textarea.value = text;
   textarea.setAttribute("readonly", "");
@@ -123,31 +127,35 @@ function fallbackCopyText(text) {
   try {
     const ok = document.execCommand("copy");
     if (ok) {
-      showToast("Alamat email disalin ke clipboard.", "success");
+      showToast(successMsg, "success");
     } else {
-      showToast("Gagal menyalin alamat email.", "error");
+      showToast(errorMsg, "error");
     }
   } catch {
-    showToast("Gagal menyalin alamat email.", "error");
+    showToast(errorMsg, "error");
   } finally {
     document.body.removeChild(textarea);
   }
 }
 
-function copyText(text) {
+function copyText(
+  text,
+  successMsg = "Alamat email disalin ke clipboard.",
+  errorMsg = "Gagal menyalin alamat email.",
+) {
   if (navigator.clipboard && window.isSecureContext) {
     navigator.clipboard
       .writeText(text)
       .then(() => {
-        showToast("Alamat email disalin ke clipboard.", "success");
+        showToast(successMsg, "success");
       })
       .catch(() => {
-        fallbackCopyText(text);
+        fallbackCopyText(text, successMsg, errorMsg);
       });
     return;
   }
 
-  fallbackCopyText(text);
+  fallbackCopyText(text, successMsg, errorMsg);
 }
 
 const CONTACT_EMAIL = "aris@seclog.dev";

@@ -278,7 +278,13 @@ const learningReady = fetch(
 // Re-scroll to hash (e.g. /#contact) after dynamic sections finish rendering
 Promise.allSettled([articlesReady, learningReady]).then(() => {
   if (!window.location.hash) return;
-  const target = document.querySelector(window.location.hash);
+  let id = "";
+  try {
+    id = decodeURIComponent(window.location.hash.slice(1));
+  } catch {
+    return;
+  }
+  const target = id ? document.getElementById(id) : null;
   if (target) {
     target.scrollIntoView({ behavior: "smooth", block: "start" });
   }

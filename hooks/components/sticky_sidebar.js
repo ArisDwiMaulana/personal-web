@@ -37,7 +37,7 @@ function sticky_sidebar(items, relatedArticles) {
   }
   return `
 <!-- Right Column: Sticky Sidebar (Spans 4 columns) -->
-        <aside class="lg:col-span-4 space-y-6 w-full lg:sticky lg:top-20">
+        <aside class="lg:col-span-4 space-y-6 w-full lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto scrollbar-none">
           <!-- Daftar Isi -->
           <div
             class="p-5 rounded bg-surface-container border border-outline-variant/40"
